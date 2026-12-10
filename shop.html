@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creme &amp; Co. | Artisan Bakery</title>
+<meta content="Discover handcrafted cakes, pastries, cookies, burgers, pizza and freshly made treats at Creme &amp; Co." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+<link href="assets/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/theme.css" rel="stylesheet"/>
+<link href="css/nav/header.css" rel="stylesheet"/>
+<link href="css/nav/drawer.css" rel="stylesheet"/>
+</head>
+<body data-page="shop">
+<div class="announce-bar" id="announce-bar" role="note">
+<p class="announce-title">Fresh bakes. Every single day.</p>
+<p class="announce-hours">(Monday – Saturday · 9:00 a.m. – 8:00 p.m.)</p>
+<p class="announce-note">During peak hours, high order volume may extend delivery times to approximately 1 hour. We appreciate your understanding.</p>
+</div>
+<header class="header" id="header">
+<div class="hdr container-wide">
+<!-- top-left: drawer menu -->
+<button aria-controls="nav-menu" aria-label="Open menu" class="menu-toggle hdr-menu" id="menu-toggle">
+<i class="ri-menu-3-line"></i>
+<span class="hdr-menu-label">What are you craving?</span>
+<i class="ri-arrow-down-s-line hdr-menu-caret"></i>
+</button>
+<!-- centre: logo -->
+<a aria-label="Creme &amp; Co. home" class="logo hdr-logo" href="index.html#home">
+<img alt="" class="logo-img" height="52" src="assets/logo.svg" width="52"/>
+<span class="logo-text">Creme <span>&amp;</span> Co.</span>
+</a>
+<!-- top-right: call, search, account, favourites, bag -->
+<div class="hdr-actions nav-actions">
+<form autocomplete="off" class="header-search" id="header-search-form" role="search">
+<input aria-autocomplete="list" aria-controls="search-suggest" aria-label="Search products" id="header-search" placeholder="Search Creme &amp; Co." type="search"/>
+<button aria-label="Clear search" class="hs-clear" hidden="" id="header-search-clear" type="button"><i class="ri-close-line"></i></button>
+<button aria-label="Search" class="hs-go" type="submit"><i class="ri-search-line"></i></button>
+<div class="search-suggest" hidden="" id="search-suggest" role="listbox"></div>
+</form>
+<!-- mobile only: opens the slide-down search bar -->
+<button aria-label="Search products" class="icon-btn hdr-icon search-toggle-mobile" id="search-toggle">
+<i class="ri-search-line"></i>
+</button>
+<div class="account-wrap" id="account-wrap">
+<button aria-expanded="false" aria-haspopup="true" aria-label="My account" class="icon-btn hdr-icon" id="account-toggle">
+<i class="ri-user-3-line"></i>
+</button>
+<div class="account-menu" hidden="" id="account-menu">
+<div class="account-head">
+<span class="eyebrow">MY ACCOUNT</span>
+<strong id="account-status">No orders yet</strong>
+<small id="account-sub">Your latest order will show up here.</small>
+</div>
+<a href="tracking.html#tracking"><i class="ri-truck-line"></i> My Orders &amp; Tracking</a>
+<a href="address.html#address"><i class="ri-map-pin-line"></i> My Address</a>
+<button id="account-favs" type="button"><i class="ri-heart-3-line"></i> Favourites <em id="account-fav-count">0</em></button>
+<button id="account-cart" type="button"><i class="ri-shopping-bag-3-line"></i> My Cart <em id="account-cart-count">0</em></button>
+<a href="reviews.html#reviews"><i class="ri-star-line"></i> Reviews &amp; Ratings</a>
+<a href="contact.html#contact"><i class="ri-mail-line"></i> Contact Us</a>
+</div>
+</div>
+<button aria-label="View favourites" class="icon-btn hdr-icon favorite-nav" id="favorites-toggle">
+<i class="ri-heart-3-line"></i>
+<span class="count" id="favorite-count">0</span>
+</button>
+<button aria-label="Open cart" class="cart-button hdr-icon" id="cart-toggle">
+<i class="ri-shopping-bag-3-line"></i>
+<span class="cart-label">Cart</span>
+<span class="count" id="cart-count">0</span>
+</button>
+</div>
+<!-- second row: quick category links -->
+<nav aria-label="Quick categories" class="hnav">
+<ul class="hnav-left">
+<li><a data-cat="Pizza" href="shop.html?category=Pizza#shop">Pizza</a></li>
+<li><a data-cat="Cakes" href="shop.html?category=Cakes#shop">Cakes</a></li>
+<li><a data-cat="Cookies" href="shop.html?category=Cookies#shop">Cookies</a></li>
+<li><a data-cat="Pastries" href="shop.html?category=Pastries#shop">Pastry</a></li>
+<li><a data-cat="Breads" href="shop.html?category=Breads#shop">Bread</a></li>
+<li><a data-cat="Puffs" href="shop.html?category=Puffs#shop">Puffs</a></li>
+</ul>
+<ul class="hnav-right">
+<li><a data-cat="Burgers" href="shop.html?category=Burgers#shop">Burgers</a></li>
+<li><a href="address.html#address">Delivery</a></li>
+<li><a data-cat="Snacks" href="shop.html?category=Snacks#shop">Snacks</a></li>
+<li><a data-cat="Drinks" href="shop.html?category=Drinks#shop">Drinks</a></li>
+</ul>
+</nav>
+</div>
+<!-- mobile search bar (slides down) -->
+<div class="search-bar" id="search-bar">
+<i class="ri-search-line"></i>
+<input id="search-input" placeholder="Search cakes, burgers, pizza, cookies, drinks..." type="search"/>
+<button aria-label="Close search" class="icon-btn" id="close-search">
+<i class="ri-close-line"></i>
+</button>
+</div>
+</header>
+<div class="nav-menu" id="nav-menu">
+<div class="menu-panel-heading"><span class="eyebrow">EXPLORE CREME &amp; CO.</span><button aria-label="Close menu" class="icon-btn" id="menu-close"><i class="ri-close-line"></i></button></div>
+<a class="nav-link" href="index.html#home"><i class="ri-home-5-line"></i> Home</a>
+<a class="nav-link active-link" href="shop.html#shop"><i class="ri-store-2-line"></i> Our Bakery</a>
+<a class="nav-link" href="about.html#about"><i class="ri-book-open-line"></i> Our Story</a>
+<a class="nav-link" href="favorites.html#favorites"><i class="ri-heart-3-line"></i> Favourites</a>
+<a class="nav-link" href="tracking.html#tracking"><i class="ri-truck-line"></i> My Orders &amp; Tracking</a>
+<a class="nav-link" href="address.html#address"><i class="ri-map-pin-line"></i> My Address</a>
+<a class="nav-link" href="gallery.html#bakery-film"><i class="ri-image-line"></i> Gallery</a>
+<a class="nav-link" href="reviews.html#reviews"><i class="ri-star-line"></i> Reviews &amp; Ratings</a>
+<a class="nav-link" href="contact.html#contact"><i class="ri-mail-line"></i> Contact</a>
+<div class="menu-panel-foot">Freshly baked. Beautifully delivered.</div>
+</div>
+<div class="menu-backdrop" id="menu-backdrop"></div>
+<main>
+<section class="section shop-section" id="shop">
+<div class="container">
+<div class="section-heading">
+<span class="eyebrow">A LITTLE SOMETHING SWEET</span>
+<h2>Our <em>Bakery</em></h2>
+<p>Find your new favourite treat, made fresh with care.</p>
+</div>
+<!-- CATEGORIES -->
+<div class="shop-tools">
+<div class="category-list" id="category-list">
+<button class="category-btn active" data-category="All">All Treats</button>
+<button class="category-btn" data-category="Cakes">Cakes</button>
+<button class="category-btn" data-category="Cupcakes">Cupcakes</button>
+<button class="category-btn" data-category="Cookies">Cookies</button>
+<button class="category-btn" data-category="Pastries">Pastries</button>
+<button class="category-btn" data-category="Donuts">Donuts</button>
+<button class="category-btn" data-category="Brownies">Brownies</button>
+<button class="category-btn" data-category="Pizza">Pizza</button>
+<button class="category-btn" data-category="Burgers">Burgers</button>
+<button class="category-btn" data-category="Sandwiches">Sandwiches</button>
+<button class="category-btn" data-category="Puffs">Puffs</button>
+<button class="category-btn" data-category="Snacks">Snacks</button>
+<button class="category-btn" data-category="Wraps">Wraps</button>
+<button class="category-btn" data-category="Rolls">Rolls</button>
+<button class="category-btn" data-category="Breads">Breads</button>
+<button class="category-btn" data-category="Drinks">Drinks</button>
+</div>
+</div>
+<!-- SORT: BELOW CATEGORIES -->
+<div class="sort-row">
+<label class="sort-label" for="sort-products">
+<span>Sort products by</span>
+<select id="sort-products">
+<option value="featured">Featured</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+<option value="name">Name: A to Z</option>
+</select>
+</label>
+</div>
+<!-- PRODUCTS -->
+<p class="results-count" id="results-count">40 delicious treats</p>
+<div class="product-grid" id="product-grid"></div>
+<div class="empty-state" hidden="" id="empty-products">
+<i class="ri-search-line"></i>
+<h3>No treats found</h3>
+<p>Try another search or category.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container footer-main">
+<div class="footer-brand">
+<a class="logo" href="index.html#home">
+<img alt="" class="logo-img" height="34" src="assets/logo.svg" width="34"/> Creme <span>&amp;</span> Co.
+        </a>
+<p>Little moments. Lovely flavours.<br/>A whole lot of sweetness.</p>
+<div class="social-links">
+<a aria-label="Instagram" href="https://www.instagram.com/" rel="noopener" target="_blank">
+<i class="ri-instagram-line"></i>
+</a>
+<a aria-label="Facebook" href="https://www.facebook.com/" rel="noopener" target="_blank">
+<i class="ri-facebook-fill"></i>
+</a>
+<a aria-label="Pinterest" href="https://www.pinterest.com/" rel="noopener" target="_blank">
+<i class="ri-pinterest-line"></i>
+</a>
+</div>
+</div>
+<div>
+<h4>Explore</h4>
+<a href="index.html#home">Home</a>
+<a href="shop.html#shop">Our Bakery</a>
+<a href="about.html#about">Our Story</a>
+<a href="favorites.html#favorites">Favourites</a><a href="tracking.html#tracking">My Orders</a><a href="reviews.html#reviews">Reviews</a>
+</div>
+<div>
+<h4>Customer Care</h4>
+<a href="contact.html#contact">Contact Us</a>
+<a href="shop.html#shop">Shop Treats</a>
+<button class="footer-link" id="footer-cart">Your Cart</button>
+</div>
+<div class="newsletter">
+<h4>A little sweetness in your inbox</h4>
+<p>Get updates on our newest bakes.</p>
+<form id="newsletter-form">
+<input id="newsletter-email" placeholder="Your email address" required="" type="email"/>
+<button aria-label="Subscribe" type="submit">
+<i class="ri-arrow-right-line"></i>
+</button>
+</form>
+</div>
+</div>
+<div class="footer-bottom">
+<div class="container">
+<span>© <span id="year"></span> Creme &amp; Co. All rights reserved.</span>
+<span>Baked with <i class="ri-heart-fill"></i> and a little magic.</span>
+</div>
+</div>
+</footer>
+<div class="product-detail-overlay" id="product-detail-overlay"></div>
+<section aria-labelledby="detail-name" aria-modal="true" class="product-detail-modal" id="product-detail-modal" role="dialog">
+<button aria-label="Close product details" class="detail-close" id="detail-close"><i class="ri-close-line"></i></button>
+<div class="detail-layout"><img alt="" class="detail-image" id="detail-image" src=""/>
+<div class="detail-copy"><span class="eyebrow" id="detail-category"></span><h2 id="detail-name"></h2><p id="detail-description"></p>
+<div class="detail-ingredients"><strong>Ingredients</strong><p id="detail-ingredients"></p></div>
+<div class="detail-field" hidden="" id="pizza-size-field"><label for="detail-size">Product size</label><select id="detail-size"><option>Small</option><option>Regular</option><option>Large</option><option>XL</option></select></div>
+<div class="detail-field"><label>Quantity</label><div class="detail-qty"><button id="detail-minus" type="button">−</button><input id="detail-quantity" min="1" readonly="" type="number" value="1"/><button id="detail-plus" type="button">+</button></div></div>
+<div class="detail-field"><label for="detail-instructions">Special instructions</label><textarea id="detail-instructions" placeholder="Any special request..." rows="3"></textarea></div>
+<div class="detail-buy"><strong id="detail-price"></strong><button class="btn" id="detail-add" type="button"><i class="ri-shopping-bag-3-line"></i> Add to Cart</button></div>
+</div></div></section>
+<div class="overlay" id="cart-overlay"></div>
+<aside aria-hidden="true" aria-label="Shopping cart" class="cart-drawer" id="cart-drawer">
+<div class="drawer-header">
+<div>
+<span class="eyebrow">YOUR LITTLE TREATS</span>
+<h2>Your Cart <span id="cart-title-count">(0)</span></h2>
+</div>
+<button aria-label="Close cart" class="icon-btn" id="close-cart">
+<i class="ri-close-line"></i>
+</button>
+</div>
+<div class="cart-items" id="cart-items"></div>
+<div class="cart-empty" id="cart-empty">
+<i class="ri-shopping-bag-3-line"></i>
+<h3>Your bag is empty</h3>
+<p>Let's find something delicious.</p>
+<button class="btn" id="continue-shopping">Explore Treats</button>
+</div>
+<div class="cart-bottom" id="cart-bottom">
+<div class="subtotal-row">
+<span>Subtotal</span>
+<strong id="cart-subtotal">Rs. 0</strong>
+</div>
+<p class="shipping-note">
+        Delivery charges, if any, are calculated separately.
+      </p>
+<button class="btn checkout-btn" id="checkout-open">
+        Proceed to Checkout <i class="ri-arrow-right-line"></i>
+</button>
+<button class="text-link continue-link" id="keep-shopping">
+        Continue shopping
+      </button>
+</div>
+</aside>
+<div class="modal-overlay" id="checkout-modal">
+<div class="checkout-modal">
+<button aria-label="Close checkout" class="icon-btn modal-close" id="close-checkout">
+<i class="ri-close-line"></i>
+</button>
+<span class="eyebrow">ALMOST SOMETHING SWEET</span>
+<h2>Checkout</h2>
+<p class="modal-intro">Cash on delivery. The map shows exactly where the rider will come.</p>
+<form id="checkout-form">
+<label for="checkout-name">Full name</label>
+<input id="checkout-name" name="name" placeholder="Your full name" required="" type="text"/>
+<label for="checkout-email">Email address</label>
+<input id="checkout-email" name="email" placeholder="you@example.com" required="" type="email"/>
+<label for="checkout-phone">Phone number</label>
+<input id="checkout-phone" name="phone" placeholder="03XX XXXXXXX" required="" type="tel"/>
+<label for="checkout-address">Delivery address</label>
+<textarea id="checkout-address" name="address" placeholder="House, street, area, city" required="" rows="3"></textarea>
+<input id="checkout-lat" name="lat" type="hidden"/><input id="checkout-lng" name="lng" type="hidden"/>
+<button class="location-button" id="checkout-locate" type="button"><i class="ri-crosshair-2-line"></i> Pin my current location</button>
+<div class="checkout-map"><iframe id="checkout-map" loading="lazy" src="about:blank" title="Delivery address preview"></iframe></div>
+<label for="checkout-notes">Notes for rider (optional)</label>
+<input id="checkout-notes" maxlength="200" name="notes" placeholder="Gate colour, landmark, floor..." type="text"/>
+<div class="checkout-total">
+<span>Order total</span>
+<strong id="checkout-total">Rs. 0</strong>
+</div>
+<button class="btn checkout-btn" type="submit">
+          Place Order <i class="ri-check-line"></i>
+</button>
+<p class="form-note">
+          Payment: Cash on Delivery. Online payment needs a merchant account (JazzCash / Easypaisa).
+        </p>
+</form>
+</div>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<button aria-label="Scroll to top" class="scroll-top" id="scroll-top">
+<i class="ri-arrow-up-line"></i>
+</button>
+<a aria-label="Open WhatsApp to message Creme &amp; Co." class="whatsapp-float" href="https://wa.me/?text=Hello%20Creme%20%26%20Co.%2C%20I%20want%20to%20place%20an%20order." rel="noopener noreferrer" target="_blank">
+<i aria-hidden="true" class="ri-whatsapp-line"></i>
+</a>
+<script src="js/script.js"></script>
+<script src="js/enhance.js"></script>
+<script src="js/nav/header.js"></script>
+<script src="js/nav/drawer.js"></script>
+</body>
+</html>

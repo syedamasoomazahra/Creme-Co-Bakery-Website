@@ -1,0 +1,12 @@
+/* CATEGORY CARDS — photo on top, warm beige label panel below. */
+.home-categories .category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.home-categories .category-tile{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(216,174,104,.55);border-radius:24px;background:#f2e5d2;color:#171311;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.28);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.home-categories .category-tile img{display:block;width:100%;height:clamp(150px,17vw,225px);object-fit:cover;transition:transform .55s ease}
+.category-tile-info{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 15px;background:linear-gradient(135deg,#f7eddf,#ead8bd);min-height:68px}
+.category-tile-info strong{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.05rem,1.5vw,1.42rem);font-weight:700;color:#171311}
+.category-view{display:inline-flex;align-items:center;gap:9px;border:1px solid #b8873f;border-radius:30px;padding:7px 10px 7px 13px;color:#21170d;font-size:.82rem;font-weight:600;white-space:nowrap}
+.category-view i{display:grid;place-items:center;width:26px;height:26px;margin:-4px -5px -4px 0;border-radius:50%;background:#b98232;color:#fff;font-size:1rem}
+.home-categories .category-tile:hover{transform:translateY(-6px);border-color:#e5b85f;box-shadow:0 20px 38px rgba(0,0,0,.4)}
+.home-categories .category-tile:hover img{transform:scale(1.055)}
+@media(max-width:1050px){.home-categories .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.home-categories .category-tile img{height:clamp(170px,28vw,260px)}}
+@media(max-width:520px){.home-categories .category-grid{gap:12px}.home-categories .category-tile{border-radius:16px}.home-categories .category-tile img{height:145px}.category-tile-info{padding:10px;min-height:60px;align-items:flex-start;flex-direction:column;gap:7px}.category-tile-info strong{font-size:1.05rem}.category-view{font-size:.72rem;padding:5px 9px}.category-view i{width:22px;height:22px}}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creme & Co. - Image checker (temporary)</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f8f3ef;color:#49382e;margin:0;padding:25px}
+h1{color:#704e3b}button{padding:9px 14px;background:#8b6049;color:#fff;border:0;border-radius:6px;cursor:pointer}
+table{border-collapse:collapse;width:100%;background:#fff;margin-top:16px}th,td{padding:9px 11px;border-bottom:1px solid #eee;text-align:left;font-size:14px;word-break:break-all}
+th{background:#eaded5}.ok{color:#2e7d32}.bad{color:#a33b32;font-weight:bold}textarea{width:100%;height:200px;margin-top:10px;font-family:monospace}
+</style></head><body>
+<h1>Product image checker</h1>
+<p>Tests every active product image <b>in your browser</b> (needs internet and XAMPP running). Delete this file when you are done.</p>
+<p id="status">Loading products...</p>
+<table id="bad" hidden><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Image</th></tr></thead><tbody></tbody></table>
+<div id="sqlbox" hidden><h3>SQL for the broken ones (local category image)</h3><textarea id="sql" readonly></textarea><br><button id="copy">Copy SQL</button></div>
+<script>
+(async () => {
+  const status = document.getElementById("status");
+  let products;
+  try {
+    const r = await fetch("api/get_products.php"); const d = await r.json();
+    if (!d.success) throw new Error("API returned success=false");
+    products = d.products;
+  } catch (e) { status.textContent = "Could not load api/get_products.php: " + e.message; return; }
+
+  const test = (src) => new Promise((resolve) => {
+    const img = new Image(); let done = false;
+    const finish = (ok) => { if (!done) { done = true; resolve(ok); } };
+    img.onload = () => finish(img.naturalWidth > 0); img.onerror = () => finish(false);
+    setTimeout(() => finish(false), 20000); img.src = src;
+  });
+
+  const broken = []; let checked = 0, i = 0;
+  const worker = async () => {
+    while (i < products.length) {
+      const p = products[i++];
+      const ok = p.image ? await test(p.image) : false;
+      if (!ok) broken.push(p);
+      status.textContent = "Checked " + (++checked) + " / " + products.length + " ... broken so far: " + broken.length;
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+
+  broken.sort((a, b) => a.id - b.id);
+  status.innerHTML = "Done. Checked " + products.length + " products - <span class='" + (broken.length ? "bad" : "ok") + "'>" + broken.length + " broken image(s)</span>.";
+  if (!broken.length) return;
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tb = document.querySelector("#bad tbody");
+  tb.innerHTML = broken.map(p => "<tr><td>" + p.id + "</td><td>" + esc(p.name) + "</td><td>" + esc(p.category) + "</td><td>" + esc(p.image) + "</td></tr>").join("");
+  document.getElementById("bad").hidden = false;
+  document.getElementById("sql").value = broken.map(p =>
+    "UPDATE products SET image = 'assets/categories/" + String(p.category).toLowerCase().replace(/[^a-z0-9]+/g, "") + ".webp' WHERE id = " + Number(p.id) + ";").join("\n");
+  document.getElementById("sqlbox").hidden = false;
+  document.getElementById("copy").onclick = () => { navigator.clipboard.writeText(document.getElementById("sql").value); };
+})();
+</script></body></html>
